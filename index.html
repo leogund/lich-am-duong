@@ -15,7 +15,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:#000;color:#fff;overflow:hidden}
 body{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
- display:grid;grid-template-rows:1fr auto 1fr;height:100vh;height:100dvh;
+ display:grid;grid-template-rows:1fr auto 1fr auto;height:100vh;height:100dvh;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 section{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1vh 4vw;line-height:1}
 .lab{font-weight:700;font-size:min(5.2vh,9vw)}
@@ -29,13 +29,13 @@ hr{border:0;height:.5vh;min-height:3px;background:#fff;opacity:.85;margin:0 6vw}
 body{touch-action:none}
 section{transition:opacity .15s}
 .fade section{opacity:.2}
-#home{position:fixed;left:50%;bottom:calc(2vh + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;background:#fff;color:#000;font:800 min(4.2vh,7vw)/1 -apple-system,Arial,sans-serif;border:0;border-radius:999px;padding:1.6vh 4vh}
+#home{justify-self:center;margin:0 0 1.5vh;display:none;background:#fff;color:#000;font:800 min(4.2vh,7vw)/1 -apple-system,Arial,sans-serif;border:0;border-radius:999px;padding:1.6vh 4vh}
 .away #home{display:block}
 .away hr{background:#ffd60a}
+.away .num{font-size:min(24vh,56vw)}
 </style>
 </head>
 <body>
-<button id="home" type="button">Về hôm nay</button>
 <div id="err" style="position:fixed;left:0;right:0;bottom:0;color:#f66;font:14px sans-serif;text-align:center"></div>
 <section id="duong">
   <div class="lab" id="thu">&nbsp;</div>
@@ -49,6 +49,7 @@ section{transition:opacity .15s}
   <div class="num" id="ad">&nbsp;</div>
   <div class="sub" id="am2">&nbsp;</div>
 </section>
+<button id="home" type="button">Về hôm nay</button>
 <script>
 window.onerror=function(m,u,l){var e=document.getElementById("err");if(e)e.textContent="Lỗi: "+m+" (dòng "+l+")"};
 (function(){
