@@ -18,7 +18,7 @@ body{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-seri
  display:grid;grid-template-rows:1fr auto 1fr auto;height:100vh;height:100dvh;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 section{width:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1vh 4vw;line-height:1}
-.lab,.num,.sub,.tag{white-space:nowrap}
+.lab,.num,.sub,.tag{white-space:nowrap;flex-shrink:0}
 .lab{font-weight:700;font-size:min(5.2vh,9vw)}
 .num{font-weight:900;font-size:min(30vh,62vw);letter-spacing:-.03em;margin:.5vh 0;font-variant-numeric:tabular-nums}
 .sub{font-weight:700;font-size:min(5.2vh,8.5vw)}
@@ -69,7 +69,6 @@ hr{width:.5vw;min-width:3px;height:auto;margin:6vh 0}
 <hr>
 
 <section id="am">
-  <div class="tag">ÂM LỊCH</div>
   <div class="num" id="ad">&nbsp;</div>
   <div class="sub" id="am2">&nbsp;</div>
 </section>
@@ -112,8 +111,10 @@ var w=t.getDay();$("thu").textContent=THU[w];$("thu").className="lab"+(w===0?" s
 $("dd").textContent=d;$("mm").textContent="Tháng "+m+" năm "+y;
 var r=lunar(d,m,y);$("ad").textContent=r[0];
 $("am2").textContent="Tháng "+(r[3]?"Nhuận ":"")+TA[r[1]-1]+" · "+CAN[(r[2]+6)%10]+" "+CHI[(r[2]+8)%12]}
-function fit(){var els=document.querySelectorAll(".lab,.num,.sub,.tag");for(var i=0;i<els.length;i++){var e=els[i];e.style.fontSize="";
-var w=e.parentNode.clientWidth*0.94,sw=e.scrollWidth+(e.className.indexOf("tag")>=0?0:0);if(sw>w){var f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=Math.floor(f*w/sw)+"px"}}}
+function fit(){var els=document.querySelectorAll(".lab,.num,.sub");for(var i=0;i<els.length;i++){var e=els[i];e.style.fontSize="";
+var w=e.parentNode.clientWidth*0.94,sw=e.scrollWidth;if(sw>w){var f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=Math.floor(f*w/sw)+"px"}}
+var ss=document.querySelectorAll("section");for(var k=0;k<ss.length;k++){var sc=ss[k],h=sc.clientHeight*0.96,c=sc.children,tot=0;
+for(var q=0;q<c.length;q++)tot+=c[q].offsetHeight;if(tot>h){var r=h/tot;for(var q2=0;q2<c.length;q2++){var f2=parseFloat(getComputedStyle(c[q2]).fontSize);c[q2].style.fontSize=Math.floor(f2*r)+"px"}}}}
 var _d=draw;draw=function(){_d();fit()};
 window.addEventListener("resize",function(){fit()});window.addEventListener("orientationchange",function(){setTimeout(fit,300)});
 draw();setInterval(draw,20000);
