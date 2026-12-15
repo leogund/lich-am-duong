@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lịch âm dương</title>
+<meta name="claude:search" content="Lịch treo tường điện tử toàn màn hình nền đen. Nửa trên hiện ngày dương lịch, nửa dưới hiện ngày âm lịch Việt Nam với số rất to, tương phản cao, dễ đọc cho người lớn tuổi. Tự đổi ngày lúc nửa đêm. Giống lịch bloc, lịch vạn niên.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lịch">
+<meta name="theme-color" content="#000000">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+body{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+ display:grid;grid-template-rows:1fr auto 1fr;height:100vh;height:100dvh;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+section{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1vh 4vw;line-height:1}
+.lab{font-weight:700;font-size:min(5.2vh,9vw)}
+.num{font-weight:900;font-size:min(30vh,62vw);letter-spacing:-.03em;margin:.5vh 0;font-variant-numeric:tabular-nums}
+.sub{font-weight:700;font-size:min(5.2vh,8.5vw)}
+#duong{color:#fff}
+#am{color:#ffd60a}
+#am .tag{font-weight:800;font-size:min(4.2vh,7vw);border:.35vh solid #ffd60a;border-radius:1.2vh;padding:.6vh 2.4vh;margin-bottom:.8vh}
+hr{border:0;height:.5vh;min-height:3px;background:#fff;opacity:.85;margin:0 6vw}
+.sun{color:#ff453a}
+</style>
+</head>
+<body>
+<div id="err" style="position:fixed;left:0;right:0;bottom:0;color:#f66;font:14px sans-serif;text-align:center"></div>
+<section id="duong">
+  <div class="lab" id="thu">&nbsp;</div>
+  <div class="num" id="dd">&nbsp;</div>
+  <div class="sub" id="mm">&nbsp;</div>
+</section>
+<hr>
+
+<section id="am">
+  <div class="tag">ÂM LỊCH</div>
+  <div class="num" id="ad">&nbsp;</div>
+  <div class="sub" id="am2">&nbsp;</div>
+</section>
+<script>
+window.onerror=function(m,u,l){var e=document.getElementById("err");if(e)e.textContent="Lỗi: "+m+" (dòng "+l+")"};
+(function(){
+var P=Math.PI,F=Math.floor,S=Math.sin,TZ=7;
+function jd(d,m,y){var a=F((14-m)/12),Y=y+4800-a,M=m+12*a-3;var j=d+F((153*M+2)/5)+365*Y+F(Y/4)-F(Y/100)+F(Y/400)-32045;if(j<2299161)j=d+F((153*M+2)/5)+365*Y+F(Y/4)-32083;return j}
+function nm(k){var T=k/1236.85,T2=T*T,T3=T2*T,dr=P/180;var J=2415020+0.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J+=0.00033*S((166.56+132.87*T-0.009173*T2)*dr);
+var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,Fa=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+var C=(0.1734-0.000393*T)*S(M*dr)+0.0021*S(2*dr*M);C=C-0.4068*S(Mp*dr)+0.0161*S(dr*2*Mp);C=C-0.0004*S(dr*3*Mp);C=C+0.0104*S(dr*2*Fa)-0.0051*S(dr*(M+Mp));C=C-0.0074*S(dr*(M-Mp))+0.0004*S(dr*(2*Fa+M));C=C-0.0004*S(dr*(2*Fa-M))-0.0006*S(dr*(2*Fa+Mp));C=C+0.0010*S(dr*(2*Fa-Mp))+0.0005*S(dr*(2*Mp+M));
+var dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return F(J+C-dt+0.5+TZ/24)}
+function sl(j){var T=(j-2451545.5-TZ/24)/36525,T2=T*T,dr=P/180,M=357.5291+35999.0503*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;
+var DL=(1.9146-0.004817*T-0.000014*T2)*S(dr*M);DL+=(0.019993-0.000101*T)*S(dr*2*M)+0.00029*S(dr*3*M);var L=(L0+DL)*dr;L-=2*P*F(L/(2*P));return F(L/P*6)}
+function m11(y){var k=F((jd(31,12,y)-2415021)/29.530588853);var n=nm(k);if(sl(n)>=9)n=nm(k-1);return n}
+function leap(a){var k=F((a-2415021.076998695)/29.530588853+0.5);var i=1,arc=sl(nm(k+i)),prev;do{prev=arc;i++;arc=sl(nm(k+i))}while(arc!=prev&&i<14);return i-1}
+function lunar(d,m,y){var n=jd(d,m,y),k=F((n-2415021.076998695)/29.530588853);var ms=nm(k+1);if(ms>n)ms=nm(k);var a=m11(y),b=a,ly;
+if(a>=ms){ly=y;a=m11(y-1)}else{ly=y+1;b=m11(y+1)}var ld=n-ms+1,df=F((ms-a)/29);var lp=0,lm=df+11;
+if(b-a>365){var L=leap(a);if(df>=L){lm=df+10;if(df==L)lp=1}}if(lm>12)lm-=12;if(lm>=11&&df<4)ly--;return[ld,lm,ly,lp]}
+var THU=["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"],
+TA=["Giêng","Hai","Ba","Tư","Năm","Sáu","Bảy","Tám","Chín","Mười","Mười Một","Chạp"],
+CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"],CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+function $(i){return document.getElementById(i)}
+var last="";
+function draw(){var t=new Date(),d=t.getDate(),m=t.getMonth()+1,y=t.getFullYear(),key=d+"-"+m+"-"+y;if(key===last)return;last=key;
+var w=t.getDay();$("thu").textContent=THU[w];$("thu").className="lab"+(w===0?" sun":"");
+$("dd").textContent=d;$("mm").textContent="Tháng "+m+" năm "+y;
+var r=lunar(d,m,y);$("ad").textContent=r[0];
+$("am2").textContent="Tháng "+(r[3]?"Nhuận ":"")+TA[r[1]-1]+" · "+CAN[(r[2]+6)%10]+" "+CHI[(r[2]+8)%12]}
+draw();setInterval(draw,20000);
+var lock=null;function wake(){try{if(navigator.wakeLock&&!lock){navigator.wakeLock.request("screen").then(function(l){lock=l;l.addEventListener("release",function(){lock=null})})["catch"](function(){})}}catch(e){}}
+document.addEventListener("click",function(){wake();draw()});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){draw();wake()}});
+window.__lunar=lunar;
+})();
+</script>
+</body>
+</html>
